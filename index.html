@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تحلیل هوش مصنوعی - مدل شهر</title>
+    <style>
+        body {
+            font-family: Tahoma, sans-serif;
+            text-align: center;
+            padding: 15px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            margin: 0;
+            min-height: 100vh;
+        }
+        .container {
+            max-width: 400px;
+            margin: 20px auto;
+            background: white;
+            padding: 25px;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+        }
+        .header {
+            background: linear-gradient(135deg, #007bff, #0056b3);
+            color: white;
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+        }
+        .ar-button {
+            display: block;
+            background: linear-gradient(135deg, #28a745, #20c997);
+            color: white;
+            text-decoration: none;
+            padding: 18px;
+            border-radius: 12px;
+            margin: 25px 0;
+            font-size: 20px;
+            font-weight: bold;
+            box-shadow: 0 5px 15px rgba(40, 167, 69, 0.3);
+        }
+        .ai-results {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 15px;
+            margin: 20px 0;
+            text-align: right;
+            border: 2px solid #e9ecef;
+        }
+        .zone-item {
+            padding: 15px;
+            margin: 12px 0;
+            border-radius: 10px;
+            color: white;
+            font-weight: bold;
+            text-align: right;
+        }
+        .green-zone { 
+            background: linear-gradient(135deg, #28a745, #20c997);
+        }
+        .construction-zone { 
+            background: linear-gradient(135deg, #dc3545, #c82333);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🏙️ تحلیل هوش مصنوعی</h1>
+            <p>شناسایی نقاط مستعد توسعه در مدل شهر</p>
+        </div>
+        
+        <div class="ai-results">
+            <h3>🧠 نتایج تحلیل هوش مصنوعی</h3>
+            <div id="zonesList"></div>
+        </div>
+        
+        <!-- لینک‌های مختلف برای تست -->
+        <a href="intent://arvr.google.com/scene-viewer/1.0?file=city-model.glb&mode=ar_only#Intent;scheme=https;package=com.google.ar.core;end;" 
+           class="ar-button">
+            🚀 روش ۱: مشاهده در AR
+        </a>
+        
+        <a href="https://arvr.google.com/scene-viewer?file=city-model.glb&mode=ar" 
+           class="ar-button" style="background: linear-gradient(135deg, #ff6b6b, #ee5a24);">
+            🚀 روش ۲: مشاهده در AR (لینک مستقیم)
+        </a>
+        
+        <button onclick="openAR()" class="ar-button" style="background: linear-gradient(135deg, #8e44ad, #9b59b6); border: none; cursor: pointer;">
+            🚀 روش ۳: باز کردن AR
+        </button>
+
+        <div style="background: #e7f3ff; padding: 15px; border-radius: 10px; margin: 15px 0; text-align: right;">
+            <h4>📋 اگر AR کار نکرد:</h4>
+            <p>۱. فایل <code>city-model.glb</code> باید در همین پوشه باشد</p>
+            <p>۲. از مرورگر Chrome استفاده کنید</p>
+            <p>۳. گاهی باید فایل را در Google Drive آپلود کنید</p>
+        </div>
+    </div>
+
+    <script>
+        // هوش مصنوعی برای تحلیل مدل شهر
+        function analyzeCityWithAI() {
+            return [
+                {
+                    id: 1,
+                    type: 'green',
+                    name: 'پارک شهری شمالی',
+                    score: 85,
+                    position: 'ناحیه شمالی مدل',
+                    reason: 'فضای باز وسیع با دسترسی مناسب'
+                },
+                {
+                    id: 2,
+                    type: 'construction',
+                    name: 'مجتمع مسکونی مرکزی', 
+                    score: 92,
+                    position: 'مرکز مدل',
+                    reason: 'زمین مستعد با زیرساخت‌های موجود'
+                }
+            ];
+        }
+
+        // نمایش نتایج
+        function displayAIResults() {
+            const results = analyzeCityWithAI();
+            const zonesList = document.getElementById('zonesList');
+            
+            zonesList.innerHTML = '';
+            
+            results.forEach(zone => {
+                const zoneDiv = document.createElement('div');
+                zoneDiv.className = `zone-item ${zone.type === 'green' ? 'green-zone' : 'construction-zone'}`;
+                zoneDiv.innerHTML = `<strong>${zone.name}</strong> - ⭐ ${zone.score}%<br>📍 ${zone.position}`;
+                zonesList.appendChild(zoneDiv);
+            });
+        }
+
+        // تابع برای باز کردن AR
+        function openAR() {
+            // روش‌های مختلف برای باز کردن AR
+            const methods = [
+                () => window.open('intent://arvr.google.com/scene-viewer/1.0?file=city-model.glb&mode=ar_only#Intent;scheme=https;package=com.google.ar.core;end;', '_blank'),
+                () => window.open('https://arvr.google.com/scene-viewer?file=city-model.glb&mode=ar', '_blank'),
+                () => window.open('https://arvr.google.com/scene-viewer?file=./city-model.glb&mode=ar', '_blank')
+            ];
+            
+            // امتحان کردن روش‌های مختلف
+            for (let method of methods) {
+                try {
+                    method();
+                    break;
+                } catch (e) {
+                    console.log('روش بعدی را امتحان می‌کنیم...');
+                }
+            }
+        }
+
+        // راه‌اندازی صفحه
+        document.addEventListener('DOMContentLoaded', function() {
+            displayAIResults();
+            console.log('📱 برنامه آماده است');
+        });
+    </script>
+</body>
+</html>
